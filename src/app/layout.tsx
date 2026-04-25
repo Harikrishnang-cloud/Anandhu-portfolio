@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${poppins.variable} ${dmSans.variable}`}>
+      <body className={`${poppins.variable} ${dmSans.variable}`} suppressHydrationWarning>
         {children}
       </body>
     </html>

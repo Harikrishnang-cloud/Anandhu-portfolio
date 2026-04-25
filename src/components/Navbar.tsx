@@ -5,6 +5,7 @@ import Link from "next/link";
 
 const Navbar = () => {
   const [active, setActive] = useState("hero");
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,84 +25,48 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav style={navStyle}>
-      <div className="nav-logo" style={logoStyle}>
-        ANANDHU<span style={{ color: "var(--accent)" }}> A</span>
+    <nav className="navbar">
+      <div className="nav-container container">
+        <div className="nav-logo">
+          ANANDHU<span style={{ color: "var(--accent)" }}> A</span>
+        </div>
+
+        {/* Hamburger Menu Icon */}
+        <div className="mobile-toggle" onClick={() => setIsOpen(!isOpen)}>
+          <div className={`bar ${isOpen ? "open" : ""}`}></div>
+          <div className={`bar ${isOpen ? "open" : ""}`}></div>
+          <div className={`bar ${isOpen ? "open" : ""}`}></div>
+        </div>
+
+        <ul className={`nav-links ${isOpen ? "show" : ""}`}>
+          {["Home", "About", "Experience", "Skills", "Certs", "Contact"].map((item) => {
+            const id = item === "Home" ? "hero" : item === "Skills" ? "competencies" : item === "Certs" ? "certifications" : item.toLowerCase();
+            return (
+              <li key={item} onClick={() => setIsOpen(false)}>
+                <Link
+                  href={`#${id}`}
+                  className={`nav-link ${active === id ? "active" : ""}`}
+                  suppressHydrationWarning
+                >
+                  {item}
+                </Link>
+              </li>
+            );
+          })}
+          <li className="mobile-cta">
+            <a href="/anandhu-resume.pdf" download="anandhu-resume.pdf" className="nav-cta" suppressHydrationWarning>
+              Download Resume
+            </a>
+          </li>
+        </ul>
+
+        <a href="/anandhu-resume.pdf" download="anandhu-resume.pdf" className="nav-cta desktop-cta" suppressHydrationWarning>
+          Download Resume
+        </a>
       </div>
-      <ul className="nav-links" style={linksStyle}>
-        {["Home", "About", "Experience", "Skills", "Certs", "Contact"].map((item) => {
-          const id = item === "Home" ? "hero" : item === "Skills" ? "competencies" : item === "Certs" ? "certifications" : item.toLowerCase();
-          return (
-            <li key={item}>
-              <Link
-                href={`#${id}`}
-                style={{
-                  ...linkStyle,
-                  color: active === id ? "var(--accent)" : "var(--muted)",
-                }}
-                suppressHydrationWarning
-              >
-                {item}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <a href="/anandhu-resume.pdf" download="anandhu-resume.pdf" className="nav-cta" style={ctaStyle} suppressHydrationWarning>
-        Download Resume
-      </a>
     </nav>
   );
 };
 
-const navStyle: React.CSSProperties = {
-  position: "fixed",
-  top: 1,
-  left: 0,
-  right: 0,
-  zIndex: 100,
-  background: "rgba(255,255,255,0.9)",
-  backdropFilter: "blur(16px)",
-  borderBottom: "1px solid var(--border)",
-  padding: "0 16rem",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  height: "80px",
-};
-
-const logoStyle: React.CSSProperties = {
-  fontWeight: 800,
-  fontSize: "1.2rem",
-  color: "var(--heading)",
-  letterSpacing: "-0.5px",
-};
-
-const linksStyle: React.CSSProperties = {
-  display: "flex",
-  gap: "2rem",
-  listStyle: "none",
-};
-
-const linkStyle: React.CSSProperties = {
-  fontSize: "0.875rem",
-  fontWeight: 500,
-  textDecoration: "none",
-  transition: "color 0.2s",
-  letterSpacing: "0.3px",
-};
-
-const ctaStyle: React.CSSProperties = {
-  background: "var(--accent)",
-  color: "#fff",
-  border: "none",
-  padding: "0.45rem 1.1rem",
-  borderRadius: "6px",
-  fontSize: "0.85rem",
-  fontWeight: 500,
-  cursor: "pointer",
-  textDecoration: "none",
-  transition: "background 0.2s, transform 0.15s",
-};
-
 export default Navbar;
+

@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer style={footerSectionStyle}>
       <div className="container">
-        <div style={footerGridStyle}>
+        <div className="footer-grid">
           <div style={brandColStyle}>
             <div style={logoStyle}>
               ANANDHU<span style={{ color: "var(--accent)" }}> A</span>
@@ -30,7 +30,7 @@ const Footer = () => {
 };
 
 const SocialIcon = ({ href, icon }: { href: string, icon: string }) => (
-  <a href={href} target="_blank" style={socialIconStyle}>
+  <a href={href} target="_blank" style={socialIconStyle} suppressHydrationWarning>
     <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d={icon} /></svg>
   </a>
 );

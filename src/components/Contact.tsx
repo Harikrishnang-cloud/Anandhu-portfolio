@@ -23,7 +23,7 @@ const Contact = () => {
       <div className="container">
         <div className="section-label">Get In Touch</div>
         <h2 className="section-title">Contact Me</h2>
-        <div style={gridStyle}>
+        <div className="contact-grid">
           <div className="contact-info">
             <p style={infoPStyle}>I&apos;m open to full-time roles, contract positions, and consulting opportunities in graphics QA, validation, and debug engineering. Feel free to reach out!</p>
             <div style={linksWrapStyle}>
@@ -79,7 +79,7 @@ const Contact = () => {
 };
 
 const ContactLink = ({ icon, label, href }: { icon: string, label: string, href: string }) => (
-  <a href={href} style={linkStyle}>
+  <a href={href} style={linkStyle} suppressHydrationWarning>
     <div style={linkIconStyle}>
       <svg width="18" height="18" fill="none" stroke="var(--accent)" strokeWidth="2" viewBox="0 0 24 24">
         <path d={icon} />

@@ -23,7 +23,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main>
+    <main suppressHydrationWarning>
       <Navbar />
       <Hero />
       <About />

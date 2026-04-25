@@ -89,16 +89,17 @@ const TimelineItem = ({ period, role, company, bullets }: { period: string, role
 
 const timelineStyle: React.CSSProperties = {
   position: "relative",
-  paddingLeft: "2rem",
+  paddingLeft: "1.5rem",
   borderLeft: "2px solid var(--border)",
+  marginLeft: "0.5rem",
 };
 
 const dotStyle: React.CSSProperties = {
   position: "absolute",
-  left: "-2.45rem",
+  left: "-2.05rem",
   top: "0.4rem",
-  width: "14px",
-  height: "14px",
+  width: "12px",
+  height: "12px",
   borderRadius: "50%",
   background: "var(--accent)",
   border: "2px solid var(--bg)",

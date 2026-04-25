@@ -6,7 +6,7 @@ const Awards = () => {
       <div className="container">
         <div className="section-label">Recognition</div>
         <h2 className="section-title">Awards</h2>
-        <div className="award-banner" style={bannerStyle}>
+        <div className="award-banner">
           <div style={iconBigStyle}>⭐</div>
           <div className="award-content">
             <div className="award-title" style={titleStyle}>Shining Star <span style={{ color: "var(--accent)" }}>— UST</span></div>

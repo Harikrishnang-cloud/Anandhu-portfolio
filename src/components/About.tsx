@@ -4,7 +4,7 @@ const About = () => {
   return (
     <section id="about" style={{ background: "var(--surface)" }}>
       <div className="container">
-        <div style={gridStyle}>
+        <div className="about-grid">
           <div className="about-text">
             <div className="section-label">About Me</div>
             <h2 className="section-title">Who I Am</h2>
